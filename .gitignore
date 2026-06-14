@@ -6,5 +6,15 @@ dist/
 wheels/
 *.egg-info
 
-# Virtual environments
+# Virtual environments\
+.env
 .venv
+
+# Database files
+*.db
+
+# VS Code
+.vscode/
+
+# UV
+uv.lock
