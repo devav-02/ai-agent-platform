@@ -1,9 +1,19 @@
-from Routes.tool_router import (
-    retrieve
+from Routes.tool_router import retrieve
+
+print(
+    retrieve(
+        "I want to book a trial"
+    )
 )
 
-intent = retrieve(
-    "I want to try your gym"
+print(
+    retrieve(
+        "What is gold membership?"
+    )
 )
 
-print(intent)
+print(
+    retrieve(
+        "Suggest chest workout"
+    )
+)

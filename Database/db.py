@@ -16,7 +16,11 @@ def initialize_database():
 
         phone TEXT UNIQUE,
 
-        membership_plan TEXT
+        membership_plan TEXT,
+        
+        booking_date TEXT,
+        
+        booking_time TEXT
 
     )
     """)
@@ -30,7 +34,9 @@ def initialize_database():
 
         phone TEXT,
 
-        booking_date TEXT
+        booking_date TEXT,
+        
+        booking_time TEXT
 
     )
     """)
@@ -59,7 +65,7 @@ def initialize_database():
 def add_member(
     name,
     phone,
-    membership_plan
+    membership_plan,
 ):
 
     conn = sqlite3.connect(
@@ -81,7 +87,7 @@ def add_member(
         (
             name,
             phone,
-            membership_plan
+            membership_plan,
         )
     )
 
@@ -120,7 +126,8 @@ import sqlite3
 def book_trial(
     name,
     phone,
-    booking_date
+    booking_date,
+    booking_time
 ):
 
     conn = sqlite3.connect(
@@ -135,25 +142,24 @@ def book_trial(
         (
             name,
             phone,
-            booking_date
+            booking_date,
+            booking_time
         )
 
-        VALUES (?, ?, ?)
+        VALUES (?, ?, ?, ?)
         """,
         (
             name,
             phone,
-            booking_date
+            booking_date,
+            booking_time
         )
     )
 
     conn.commit()
-
     conn.close()
 
     return "Trial Booked Successfully"
-
-
 
 
 def get_all_trials():

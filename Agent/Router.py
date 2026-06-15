@@ -1,25 +1,36 @@
-from Agent.client import get_ai_response
-
-
 def detect_intent(user_message):
 
-    prompt = f"""
-    Classify the user intent.
+    message = user_message.lower()
 
-    Available intents:
+    trial_keywords = [
+        "trial",
+        "book trial",
+        "free trial",
+        "join gym",
+        "visit gym"
+    ]
 
-    1. trial_booking
-    2. knowledge_search
-    3. general_chat
+    knowledge_keywords = [
+        "membership",
+        "price",
+        "cost",
+        "benefits",
+        "timing",
+        "hours",
+        "gym plan",
+        "gold",
+        "silver",
+        "bronze"
+    ]
 
-    User Message:
-    {user_message}
+    for keyword in trial_keywords:
+        if keyword in message:
+            return "trial_booking"
 
-    Return ONLY the intent name.
-    """
+    for keyword in knowledge_keywords:
+        if keyword in message:
+            return "knowledge_search"
 
-    intent = get_ai_response(
-        prompt
-    )
+    return "general_chat"
 
-    return intent.strip().lower()
+
